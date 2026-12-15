@@ -24,7 +24,7 @@ try:  # funciona tanto como script como dentro del notebook
     BASE = Path(__file__).resolve().parent
 except NameError:
     BASE = Path.cwd()
-DATA = BASE.parent / "rappi_delivery_case_data.xlsx"
+DATA = BASE.parents[2] / "data" / "rappi_delivery_case_data.xlsx"
 OUT = BASE / "graficos"
 OUT.mkdir(exist_ok=True)
 
