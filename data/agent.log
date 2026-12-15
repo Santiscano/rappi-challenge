@@ -1,0 +1,39 @@
+2026-12-14 13:16:17,388 WARNING motor_alertas.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-14 13:16:17,391 WARNING motor_alertas.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-14 13:16:18,112 INFO motor_alertas.pipeline: Decisión Santiago | CRÍTICO | ratio 4.20 | 68→97 MXN | SUPPRESSED
+2026-12-14 13:16:18,112 INFO motor_alertas.pipeline: Decisión Carretera Nacional | CRÍTICO | ratio 3.65 | 58→97 MXN | SUPPRESSED
+2026-12-14 13:16:18,112 INFO motor_alertas.pipeline: Decisión Santa Catarina | CRÍTICO | ratio 2.79 | 71→97 MXN | ESCALATION
+2026-12-14 13:16:18,112 INFO motor_alertas.pipeline: Decisión MTY_Apodaca_Huinalá | CRÍTICO | ratio 2.75 | 57→94 MXN | ESCALATION
+2026-12-14 13:16:18,112 INFO motor_alertas.pipeline: Decisión Cumbres Poniente | CRÍTICO | ratio 2.58 | 57→92 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión La Fe | CRÍTICO | ratio 2.53 | 57→91 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión San Nicolás | CRÍTICO | ratio 2.51 | 58→91 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión Independencia | CRÍTICO | ratio 2.44 | 68→97 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión Escobedo | CRÍTICO | ratio 2.36 | 69→97 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión Apodaca Centro | CRÍTICO | ratio 2.32 | 68→97 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión San Pedro | CRÍTICO | ratio 2.30 | 63→92 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión Mitras Centro | ALTO | ratio 2.19 | 68→95 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión MTY_Guadalupe | ALTO | ratio 2.18 | 64→91 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO motor_alertas.pipeline: Decisión Centro | ALTO | ratio 2.12 | 68→94 MXN | ESCALATION
+2026-12-14 13:16:18,113 INFO agente_telegram.service: Corrida 2024-03-28 18:00:00: 12 zonas → console (sent, plantilla)
+2026-12-14 14:22:38,245 WARNING motor_alertas.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-14 14:22:38,251 WARNING motor_alertas.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-14 14:22:39,968 WARNING motor_alertas.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-14 14:22:39,971 WARNING motor_alertas.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Santiago | CRÍTICO | ratio 4.11 | 70→97 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Carretera Nacional | CRÍTICO | ratio 3.65 | 58→97 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Santa Catarina | ALTO | ratio 2.73 | 67→97 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión MTY_Apodaca_Huinalá | ALTO | ratio 2.50 | 68→97 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Cumbres Poniente | ALTO | ratio 2.45 | 58→90 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Apodaca Centro | ALTO | ratio 2.32 | 68→97 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión San Pedro | ALTO | ratio 2.30 | 63→92 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Escobedo | ALTO | ratio 2.26 | 69→97 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión MTY_Guadalupe | MEDIO | ratio 2.18 | 64→91 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Independencia | MEDIO | ratio 2.16 | 72→97 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Mitras Centro | MEDIO | ratio 2.16 | 69→95 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión La Fe | MEDIO | ratio 2.15 | 70→96 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión Centro | MEDIO | ratio 2.11 | 69→94 MXN | NEW
+2026-12-14 14:22:40,691 INFO motor_alertas.pipeline: Decisión San Nicolás | MEDIO | ratio 2.07 | 70→94 MXN | NEW
+2026-12-14 14:22:41,093 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-12-14 14:22:41,809 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 400 Bad Request"
+2026-12-14 14:22:41,809 WARNING agente_telegram.graph: Gemini no disponible (Error calling model 'gemini-3.8-flash' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}): uso plantilla
+2026-12-14 14:22:41,813 INFO agente_telegram.graph: Corrida 2024-03-28 16:00:00: 14 zonas → console (ok, plantilla)
