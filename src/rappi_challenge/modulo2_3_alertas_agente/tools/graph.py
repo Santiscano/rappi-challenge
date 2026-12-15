@@ -49,6 +49,7 @@ class ComposeState(TypedDict, total=False):
     plan: MessagePlan
     messages: Annotated[List[AnyMessage], add_messages]   # conversación con el LLM (se acumula)
     draft: str                                            # último texto del LLM
+    model: str                                            # modelo que escribió el último borrador
     problems: List[str]                                   # errores de validación del último borrador
     llm_error: Optional[str]                              # excepción del SDK (red, cuota, key)
     attempts: int
@@ -75,7 +76,8 @@ def build_compose_graph(writer: Optional[LLMWriter], max_attempts: int = 2, mode
         except Exception as exc:  # red, cuota, key inválida, timeout…
             log.warning("Gemini no disponible (%s): uso plantilla", exc)
             return {"llm_error": f"error LLM: {exc}"[:200], "attempts": state["attempts"] + 1}
-        return {"draft": draft.text, "messages": [draft.ai_message], "attempts": state["attempts"] + 1,
+        return {"draft": draft.text, "model": draft.model or model_name, "messages": [draft.ai_message],
+                "attempts": state["attempts"] + 1,
                 "input_tokens": draft.input_tokens, "output_tokens": draft.output_tokens,
                 "cost_usd": draft.cost_usd}
 
@@ -85,7 +87,7 @@ def build_compose_graph(writer: Optional[LLMWriter], max_attempts: int = 2, mode
         problems = validate_message(state["draft"], state["plan"])
         if not problems:
             return {"problems": [], "message": ComposedMessage(
-                text=state["draft"], engine=model_name, attempts=state["attempts"],
+                text=state["draft"], engine=state.get("model") or model_name, attempts=state["attempts"],
                 input_tokens=state.get("input_tokens", 0), output_tokens=state.get("output_tokens", 0),
                 cost_usd=round(state.get("cost_usd", 0.0), 6))}
         log.warning("Borrador %s del LLM rechazado: %s", state["attempts"], "; ".join(problems))

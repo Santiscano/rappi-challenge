@@ -59,3 +59,59 @@
 2026-12-15 07:50:07,849 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
 2026-12-15 07:50:07,850 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.graph: Gemini no disponible (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}): uso plantilla
 2026-12-15 07:50:07,916 INFO rappi_challenge.modulo2_3_alertas_agente.tools.graph: Corrida 2024-03-28 16:00:00: 14 zonas → console (ok, plantilla)
+2026-12-15 14:08:28,749 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-15 14:08:28,757 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santiago | CRÍTICO | ratio 4.15 | 57→97 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Carretera Nacional | CRÍTICO | ratio 3.27 | 64→97 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santa Catarina | CRÍTICO | ratio 2.81 | 69→97 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Cumbres Poniente | CRÍTICO | ratio 2.57 | 67→97 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Nicolás | CRÍTICO | ratio 2.50 | 62→96 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Apodaca Centro | CRÍTICO | ratio 2.49 | 68→97 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Escobedo | CRÍTICO | ratio 2.46 | 58→90 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Pedro | CRÍTICO | ratio 2.45 | 58→90 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Independencia | CRÍTICO | ratio 2.43 | 58→90 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Apodaca_Huinalá | CRÍTICO | ratio 2.39 | 70→97 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Guadalupe | CRÍTICO | ratio 2.34 | 68→97 MXN | ESCALATION
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión La Fe | CRÍTICO | ratio 2.23 | 70→97 MXN | SUPPRESSED
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Mitras Centro | CRÍTICO | ratio 2.22 | 70→97 MXN | ESCALATION
+2026-12-15 14:08:29,743 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Centro | ALTO | ratio 2.12 | 69→95 MXN | SUPPRESSED
+2026-12-15 14:08:30,530 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-12-15 14:09:09,114 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent "HTTP/1.1 200 OK"
+2026-12-15 14:09:09,137 INFO rappi_challenge.modulo2_3_alertas_agente.tools.graph: Corrida 2024-03-08 14:00:00: 2 zonas → console (ok, gemini-3.6-flash)
+2026-12-15 14:09:17,548 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-15 14:09:17,555 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-15 14:09:18,549 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santiago | CRÍTICO | ratio 2.49 | 57→90 MXN | SUPPRESSED
+2026-12-15 14:09:18,549 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Carretera Nacional | ALTO | ratio 2.20 | 64→92 MXN | SUPPRESSED
+2026-12-15 14:09:18,549 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Nicolás | ALTO | ratio 2.05 | 62→87 MXN | SUPPRESSED
+2026-12-15 14:09:18,549 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santa Catarina | ALTO | ratio 2.04 | 69→93 MXN | SUPPRESSED
+2026-12-15 14:09:18,549 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Apodaca Centro | ALTO | ratio 1.99 | 68→91 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Cumbres Poniente | ALTO | ratio 1.99 | 67→90 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Escobedo | ALTO | ratio 1.96 | 58→80 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Pedro | ALTO | ratio 1.96 | 58→80 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Guadalupe | ALTO | ratio 1.95 | 68→90 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Independencia | ALTO | ratio 1.91 | 58→80 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Mitras Centro | ALTO | ratio 1.83 | 70→89 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Apodaca_Huinalá | ALTO | ratio 1.80 | 70→88 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión La Fe | MEDIO | ratio 1.77 | 70→88 MXN | SUPPRESSED
+2026-12-15 14:09:18,550 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Centro | MEDIO | ratio 1.76 | 69→87 MXN | SUPPRESSED
+2026-12-15 14:09:25,177 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-15 14:09:25,185 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-15 14:09:26,199 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santiago | CRÍTICO | ratio 3.16 | 59→97 MXN | SUPPRESSED
+2026-12-15 14:09:26,199 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Carretera Nacional | CRÍTICO | ratio 2.57 | 68→97 MXN | SUPPRESSED
+2026-12-15 14:09:26,199 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santa Catarina | CRÍTICO | ratio 2.46 | 70→97 MXN | SUPPRESSED
+2026-12-15 14:09:26,199 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Cumbres Poniente | CRÍTICO | ratio 2.38 | 56→87 MXN | SUPPRESSED
+2026-12-15 14:09:26,199 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Apodaca_Huinalá | CRÍTICO | ratio 2.33 | 67→97 MXN | SUPPRESSED
+2026-12-15 14:09:26,199 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Mitras Centro | CRÍTICO | ratio 2.21 | 56→84 MXN | ESCALATION
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Apodaca Centro | ALTO | ratio 2.20 | 67→95 MXN | SUPPRESSED
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Escobedo | ALTO | ratio 2.19 | 67→94 MXN | SUPPRESSED
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión La Fe | ALTO | ratio 2.09 | 59→84 MXN | SUPPRESSED
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Guadalupe | ALTO | ratio 2.07 | 68→93 MXN | SUPPRESSED
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Independencia | ALTO | ratio 2.05 | 69→93 MXN | SUPPRESSED
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Pedro | ALTO | ratio 2.02 | 69→92 MXN | SUPPRESSED
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Nicolás | ALTO | ratio 2.00 | 62→86 MXN | SUPPRESSED
+2026-12-15 14:09:26,200 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Centro | ALTO | ratio 1.99 | 70→93 MXN | SUPPRESSED
+2026-12-15 14:09:26,969 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-12-15 14:09:27,347 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent "HTTP/1.1 404 Not Found"
+2026-12-15 14:09:27,348 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-12-15 14:09:29,035 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+2026-12-15 14:09:29,061 INFO rappi_challenge.modulo2_3_alertas_agente.tools.graph: Corrida 2024-03-15 13:00:00: 1 zonas → console (ok, gemini-3.5-flash-lite)

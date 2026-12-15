@@ -107,6 +107,7 @@ class LLMDraft:
     input_tokens: int = 0
     output_tokens: int = 0           # incluye tokens de razonamiento ("thinking")
     cost_usd: float = 0.0
+    model: str = ""                  # modelo que respondió (principal o respaldo)
 
 
 class LLMWriter:
@@ -122,20 +123,40 @@ class LLMWriter:
         self._chain = None
 
     @property
-    def llm(self) -> BaseChatModel:
-        """Modelo de chat de LangChain para Gemini, creado la primera vez que se necesita."""
+    def llm(self):
+        """Modelo de chat de LangChain para Gemini, creado la primera vez que se necesita.
+        Si hay modelo de respaldo: `principal.with_fallbacks([respaldo])`. Ante un error del principal
+        (503 alta demanda, 504, timeout) LangChain reintenta la MISMA conversación con el respaldo."""
         if self._llm is None:
-            from langchain_google_genai import ChatGoogleGenerativeAI
-            self._llm = ChatGoogleGenerativeAI(
-                model=self.settings.gemini_model,
-                api_key=self.settings.gemini_api_key,
-                temperature=self.settings.gemini_temperature,       # baja: consistencia, no creatividad
-                thinking_level=self.settings.gemini_thinking_level,  # razonamiento mínimo (más rápido y barato)
-                max_output_tokens=2048,
-                timeout=self.settings.gemini_timeout_s,
-                max_retries=2,                                # reintentos de red/cuota del propio SDK
-            )
+            s = self.settings
+            fallback = s.gemini_fallback_model.strip()
+            # Con respaldo, el principal no reintenta: es mejor cambiar de modelo que insistir en uno saturado.
+            primary = self._chat_model(s.gemini_model, s.gemini_timeout_s, retries=1 if fallback else 2)
+            if fallback and fallback != s.gemini_model:
+                self._llm = primary.with_fallbacks([self._chat_model(fallback, s.gemini_fallback_timeout_s, 2)])
+            else:
+                self._llm = primary
         return self._llm
+
+    def _chat_model(self, model: str, timeout_s: float, retries: int) -> BaseChatModel:
+        """Un ChatGoogleGenerativeAI con la configuración común del proyecto."""
+        from langchain_google_genai import ChatGoogleGenerativeAI
+        return ChatGoogleGenerativeAI(
+            model=model,
+            api_key=self.settings.gemini_api_key,
+            temperature=self.settings.gemini_temperature,       # baja: consistencia, no creatividad
+            thinking_level=self.settings.gemini_thinking_level,  # razonamiento mínimo (más rápido y barato)
+            max_output_tokens=2048,
+            timeout=timeout_s,
+            max_retries=retries,                                # intentos del propio SDK ante 5xx/429
+        )
+
+    def _prices(self, model: str) -> tuple[float, float]:
+        """Precio (input, output) en USD por 1M tokens según el modelo que respondió."""
+        s = self.settings
+        if s.gemini_fallback_model and model.startswith(s.gemini_fallback_model):
+            return s.gemini_fallback_price_input_per_m, s.gemini_fallback_price_output_per_m
+        return s.gemini_price_input_per_m, s.gemini_price_output_per_m
 
     @property
     def chain(self):
@@ -154,9 +175,11 @@ class LLMWriter:
         ai = self.chain.invoke({"messages": list(messages)})
         usage = ai.usage_metadata or {}
         tin, tout = usage.get("input_tokens", 0), usage.get("output_tokens", 0)
-        cost = tin / 1e6 * self.settings.gemini_price_input_per_m + tout / 1e6 * self.settings.gemini_price_output_per_m
+        model = (getattr(ai, "response_metadata", None) or {}).get("model_name") or ""  # "" = principal
+        price_in, price_out = self._prices(model)
+        cost = tin / 1e6 * price_in + tout / 1e6 * price_out
         return LLMDraft(text=sanitize_html(_text_of(ai).strip()), ai_message=ai, input_tokens=tin,
-                        output_tokens=tout, cost_usd=round(cost, 6))
+                        output_tokens=tout, cost_usd=round(cost, 6), model=model)
 
 
 def _text_of(ai: AIMessage) -> str:

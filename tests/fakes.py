@@ -30,6 +30,7 @@ class FakeLLM(BaseChatModel):
 
     responses: List[Any]
     calls: List[Any] = []
+    model_name: str = ""     # si se define, se reporta en response_metadata (como hace Gemini)
 
     def _generate(self, messages, stop=None, run_manager=None, **kwargs) -> ChatResult:
         """Simula una llamada al LLM."""
@@ -38,7 +39,8 @@ class FakeLLM(BaseChatModel):
         if isinstance(answer, Exception):
             raise answer
         msg = AIMessage(content=answer, usage_metadata={"input_tokens": 1500, "output_tokens": 400,
-                                                        "total_tokens": 1900})
+                                                        "total_tokens": 1900},
+                        response_metadata={"model_name": self.model_name} if self.model_name else {})
         return ChatResult(generations=[ChatGeneration(message=msg)])
 
     @property

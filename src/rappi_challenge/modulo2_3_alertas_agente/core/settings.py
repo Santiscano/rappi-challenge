@@ -43,12 +43,19 @@ class AgentSettings(BaseSettings):
 
     # --- LLM (Gemini) ---
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-3.8-flash"
+    gemini_model: str = "gemini-3.6-flash"
     gemini_thinking_level: str = "low"         # 3.8 Flash acepta low|medium|high (no permite apagarlo)
     gemini_temperature: float = 0.2            # baja: queremos consistencia, no creatividad
     gemini_timeout_s: float = 20.0
     gemini_price_input_per_m: float = 0.75     # USD por 1M tokens (tarifa vigente hasta 31-dic-2026)
     gemini_price_output_per_m: float = 3.75    # USD por 1M tokens (incluye tokens de "thinking")
+    # Respaldo si el modelo principal falla (503 alta demanda, 504, timeout). "" = sin respaldo.
+    # Flash-Lite: otra capacidad de servicio que el Flash completo (cuando el Flash está saturado,
+    # el Lite suele seguir respondiendo) y más barato. Si también falla, el grafo usa la plantilla.
+    gemini_fallback_model: str = "gemini-3.5-flash-lite"
+    gemini_fallback_timeout_s: float = 30.0
+    gemini_fallback_price_input_per_m: float = 0.30   # USD por 1M tokens (sin cambio de tarifa anunciado)
+    gemini_fallback_price_output_per_m: float = 2.50
     llm_max_attempts: int = 2                  # intentos del LLM (el 2º recibe el feedback de validación)
 
     # --- Telegram ---
@@ -138,6 +145,7 @@ class AgentSettings(BaseSettings):
     def public_view(self) -> dict:
         """Configuración SIN secretos, para mostrar en /health."""
         return {"llm": self.gemini_model if self.llm_enabled else "plantilla (sin GEMINI_API_KEY)",
+                "llm_fallback": (self.gemini_fallback_model or None) if self.llm_enabled else None,
                 "telegram": "configurado" if self.telegram_enabled else "no configurado",
                 "dry_run": self.dry_run, "scheduler_enabled": self.scheduler_enabled,
                 "scheduler_interval_min": self.scheduler_interval_min}

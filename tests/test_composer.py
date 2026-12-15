@@ -62,6 +62,31 @@ def test_llm_caido_usa_plantilla(storm_plan, agent_settings):
     assert len(llm.calls) == 1
 
 
+def test_modelo_principal_saturado_usa_respaldo(storm_plan, agent_settings):
+    """503 del principal → LangChain repite la conversación con el modelo de respaldo; el mensaje queda
+    atribuido al respaldo y el costo se calcula con SU tarifa (no se cae a la plantilla)."""
+    good = TemplateComposer().compose(storm_plan).text
+    primary = FakeLLM(responses=[RuntimeError("503 UNAVAILABLE high demand")])
+    backup = FakeLLM(responses=[good], model_name=agent_settings.gemini_fallback_model)
+    writer = LLMWriter(agent_settings, llm=primary.with_fallbacks([backup]))
+    msg = build_compose_graph(writer, max_attempts=2, model_name="gemini-test").invoke({"plan": storm_plan})["message"]
+    assert msg.engine == agent_settings.gemini_fallback_model and msg.fallback_reason is None
+    assert msg.cost_usd == round(1500 / 1e6 * 0.30 + 400 / 1e6 * 2.50, 6)
+    assert len(primary.calls) == 1 and len(backup.calls) == 1
+
+
+def test_writer_arma_principal_con_respaldo(tmp_path):
+    """Con modelo de respaldo configurado, el LLM es `principal.with_fallbacks([respaldo])`; sin él, solo
+    el principal. Solo construye los clientes: no llama a la red."""
+    from fakes import make_settings
+    s = make_settings(tmp_path, gemini_api_key="x")
+    with_backup = LLMWriter(s).llm
+    assert [m.model for m in [with_backup.runnable, *with_backup.fallbacks]] == [s.gemini_model, s.gemini_fallback_model]
+    assert with_backup.runnable.max_retries == 1   # no insiste en el principal saturado
+    alone = LLMWriter(make_settings(tmp_path, gemini_api_key="x", gemini_fallback_model="")).llm
+    assert not hasattr(alone, "fallbacks") and alone.max_retries == 2
+
+
 def test_sin_api_key_va_directo_a_plantilla(storm_plan):
     """Sin LLM configurado el subgrafo salta directo a la plantilla, sin motivo de fallback."""
     msg = build_compose_graph(None).invoke({"plan": storm_plan})["message"]
