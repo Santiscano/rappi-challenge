@@ -22,3 +22,25 @@
 2026-12-14 13:16:21,692 INFO motor_alertas.weather: Zona 'Independencia' sin celda propia en el modelo: usando la más cercana
 2026-12-14 13:16:21,692 INFO motor_alertas.weather: Zona 'Independencia' sin celda propia en el modelo: usando la más cercana
 2026-12-14 13:16:21,692 INFO motor_alertas.weather: Zona 'Independencia' sin celda propia en el modelo: usando la más cercana
+2026-12-15 07:49:30,002 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-15 07:49:30,009 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santiago | CRÍTICO | ratio 4.11 | 70→97 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Carretera Nacional | CRÍTICO | ratio 3.65 | 58→97 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santa Catarina | ALTO | ratio 2.73 | 67→97 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Apodaca_Huinalá | ALTO | ratio 2.50 | 68→97 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Cumbres Poniente | ALTO | ratio 2.45 | 58→90 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Apodaca Centro | ALTO | ratio 2.32 | 68→97 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Pedro | ALTO | ratio 2.30 | 63→92 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Escobedo | ALTO | ratio 2.26 | 69→97 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Guadalupe | MEDIO | ratio 2.18 | 64→91 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Independencia | MEDIO | ratio 2.16 | 72→97 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Mitras Centro | MEDIO | ratio 2.16 | 69→95 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión La Fe | MEDIO | ratio 2.15 | 70→96 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Centro | MEDIO | ratio 2.11 | 69→94 MXN | NEW
+2026-12-15 07:49:30,810 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Nicolás | MEDIO | ratio 2.07 | 70→94 MXN | NEW
+2026-12-15 07:49:32,979 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-15 07:49:32,988 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-15 07:49:33,397 INFO rappi_challenge.modulo2_3_alertas_agente.tools.weather: Open-Meteo: 230 puntos de muestreo sobre 14 zonas
+2026-12-15 07:49:35,514 INFO rappi_challenge.modulo2_3_alertas_agente.tools.weather: Zona 'Independencia' sin celda propia en el modelo: usando la más cercana
+2026-12-15 07:49:35,514 INFO rappi_challenge.modulo2_3_alertas_agente.tools.weather: Zona 'Independencia' sin celda propia en el modelo: usando la más cercana
+2026-12-15 07:49:35,514 INFO rappi_challenge.modulo2_3_alertas_agente.tools.weather: Zona 'Independencia' sin celda propia en el modelo: usando la más cercana

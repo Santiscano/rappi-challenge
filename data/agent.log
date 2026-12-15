@@ -37,3 +37,25 @@
 2026-12-14 14:22:41,809 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 400 Bad Request"
 2026-12-14 14:22:41,809 WARNING agente_telegram.graph: Gemini no disponible (Error calling model 'gemini-3.8-flash' (INVALID_ARGUMENT): 400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'API key not valid. Please pass a valid API key.', 'status': 'INVALID_ARGUMENT', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'API_KEY_INVALID', 'domain': 'googleapis.com', 'metadata': {'service': 'generativelanguage.googleapis.com'}}, {'@type': 'type.googleapis.com/google.rpc.LocalizedMessage', 'locale': 'en-US', 'message': 'API key not valid. Please pass a valid API key.'}]}}): uso plantilla
 2026-12-14 14:22:41,813 INFO agente_telegram.graph: Corrida 2024-03-28 16:00:00: 14 zonas → console (ok, plantilla)
+2026-12-15 07:49:38,393 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Carretera Nacional' truncado (32767 chars). Reparado con envolvente convexa de 1436 vértices.
+2026-12-15 07:49:38,400 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.zones: WKT de 'Santiago' truncado (32767 chars). Reparado con envolvente convexa de 1434 vértices.
+2026-12-15 07:49:39,453 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santiago | CRÍTICO | ratio 4.11 | 70→97 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Carretera Nacional | CRÍTICO | ratio 3.65 | 58→97 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Santa Catarina | ALTO | ratio 2.73 | 67→97 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Apodaca_Huinalá | ALTO | ratio 2.50 | 68→97 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Cumbres Poniente | ALTO | ratio 2.45 | 58→90 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Apodaca Centro | ALTO | ratio 2.32 | 68→97 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Pedro | ALTO | ratio 2.30 | 63→92 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Escobedo | ALTO | ratio 2.26 | 69→97 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión MTY_Guadalupe | MEDIO | ratio 2.18 | 64→91 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Independencia | MEDIO | ratio 2.16 | 72→97 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Mitras Centro | MEDIO | ratio 2.16 | 69→95 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión La Fe | MEDIO | ratio 2.15 | 70→96 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión Centro | MEDIO | ratio 2.11 | 69→94 MXN | NEW
+2026-12-15 07:49:39,454 INFO rappi_challenge.modulo2_3_alertas_agente.services.alertPipeline: Decisión San Nicolás | MEDIO | ratio 2.07 | 70→94 MXN | NEW
+2026-12-15 07:49:44,989 INFO google_genai.models: AFC is enabled with max remote calls: 10.
+2026-12-15 07:50:03,785 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 504 Gateway Timeout"
+2026-12-15 07:50:03,786 INFO google_genai._api_client: Retrying google.genai._api_client.BaseApiClient._request_once in 1.67 seconds as it raised ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}.
+2026-12-15 07:50:07,849 INFO httpx2: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent "HTTP/1.1 503 Service Unavailable"
+2026-12-15 07:50:07,850 WARNING rappi_challenge.modulo2_3_alertas_agente.tools.graph: Gemini no disponible (503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}): uso plantilla
+2026-12-15 07:50:07,916 INFO rappi_challenge.modulo2_3_alertas_agente.tools.graph: Corrida 2024-03-28 16:00:00: 14 zonas → console (ok, plantilla)

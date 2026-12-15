@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: Rappi API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app"],
+      "jinja": true,
+      "env": {
+        "SCHEDULER_ENABLED": "false"
+      }
+    }
+  ]
+}
