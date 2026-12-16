@@ -1,4 +1,4 @@
-# Módulo 1 — Resumen de hallazgos (1 página)
+# Módulo 1 — Resumen de hallazgos
 
 **Datos:** 30 días × 24 h × 14 zonas de Monterrey (10,080 filas, sin nulos). `RATIO = ORDERS / CONNECTED_RT`.
 **Método:** cada efecto se mide contra *la misma zona a la misma hora en días secos* (línea base) y se valida con regresión con controles de hora, zona y día de semana. Así evitamos confundir "llueve" con "es hora pico".

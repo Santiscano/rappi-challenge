@@ -1,4 +1,4 @@
-# Módulo 2 — Justificación de umbrales y reglas del motor (1 página)
+# Módulo 2 — Justificación de umbrales y reglas del motor
 
 **Fuente de cada número:** `uv run python -m rappi_challenge.modulo2_3_alertas_agente.tools.calibration --backtest`, que recalcula todo desde `RAW_DATA`. No hay valores escritos a mano.
 
@@ -64,3 +64,33 @@ Cada decisión queda registrada en **SQLite** (`data/alerts.db`). La regla:
 - En el histórico la lluvia es un solo valor para toda la ciudad, así que β mezcla clima con comportamiento de los repartidores.
 - Con lluvia ligera fuera de hora pico, el modelo **subestima** el ratio (por ejemplo, Santiago a las 16h con 1.8 mm: proyecta 0.96 y el real fue 2.0). Es conservador en el gasto, pero puede alertar tarde.
 - Hay pocos eventos de lluvia fuerte: con más meses de datos se podría pasar a un modelo por zona y hora.
+
+## Pruebas que puedes ejecutar
+
+Copia y pega en una terminal desde la raíz del proyecto. `--no-store` evita registrar las alertas en `data/alerts.db`; sin él, las alertas cuentan como entregadas y después el agente (Módulo 3) las suprime por duplicadas.
+
+**Script funcional (2c) con el forecast real de Open-Meteo, en este momento:**
+```powershell
+uv run rappi-alerts --no-store
+```
+
+**Script funcional (2c) repitiendo la tormenta real del 28-mar a las 19h como forecast:**
+```powershell
+uv run rappi-alerts --simulate 2024-03-28T19 --no-store
+```
+
+**Recalcular la calibración y el backtest (de aquí salen todos los números de este documento):**
+```powershell
+uv run python -m rappi_challenge.modulo2_3_alertas_agente.tools.calibration --backtest
+```
+
+**Módulo 3: flujo completo motor → Gemini → Telegram con la misma tormenta.** Antes de la demo, borra `data/alerts.db` para empezar sin historial de dedup:
+```powershell
+uv run rappi-agent --simulate 2024-03-28T19 --dry-run   # Gemini, sin enviar a Telegram
+uv run rappi-agent --simulate 2024-03-28T19             # Gemini + envío real a Telegram
+```
+
+**Módulo 3: API → motor → Gemini → Telegram** Antes de la demo, borra `data/alerts.db` para empezar sin historial de dedup:
+```powershell
+uv run fastapi dev
+```
